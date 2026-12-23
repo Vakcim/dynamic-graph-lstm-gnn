@@ -56,7 +56,9 @@ def main():
     if min(raw_budget, body_budget) < 1:
         ap.error("Budgets must permit at least one byte")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
-    output = (args.output or root / ("vtbr_cache_" + stamp + ".zip")).expanduser().resolve()
+    if args.output is None:
+        (root / "artifacts/diagnostics").mkdir(parents=True, exist_ok=True)
+    output = (args.output or root / "artifacts/diagnostics" / ("vtbr_cache_" + stamp + ".zip")).expanduser().resolve()
     if output.exists() or not output.parent.is_dir():
         ap.error("Output already exists or its directory is missing: " + str(output))
     report = {

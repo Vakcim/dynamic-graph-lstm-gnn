@@ -171,7 +171,9 @@ def main():
               "selected_runs": selected, "included_files": len(files),
               "missing_required": sorted(set(missing)), "sha256_checked": checked,
               "sha256_mismatches": mismatches, "data_roots": data_root_report, "git": git_info}
-    archive = (args.output or root / ("gnn_diagnostics_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".zip")).resolve()
+    if args.output is None:
+        (root / "artifacts/diagnostics").mkdir(parents=True, exist_ok=True)
+    archive = (args.output or root / "artifacts/diagnostics" / ("gnn_diagnostics_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".zip")).resolve()
     if archive.exists():
         raise ValueError("Архив уже существует: " + str(archive))
     with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as z:

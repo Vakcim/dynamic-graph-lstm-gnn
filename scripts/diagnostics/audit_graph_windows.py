@@ -230,7 +230,7 @@ def main(argv=None):
     project = args.project_root.expanduser().resolve()
     data_root = args.data_root.expanduser().resolve() if args.data_root else project / "data" / "processed"
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    output = args.output.expanduser().resolve() if args.output else project / f"graph_diagnostics_{timestamp}"
+    output = args.output.expanduser().resolve() if args.output else project / "artifacts/diagnostics" / f"graph_diagnostics_{timestamp}"
     # Preserve all existing experiment results and previous diagnostic files.
     results_root = (project / "results").resolve()
     if output == results_root or results_root in output.parents:

@@ -74,7 +74,9 @@ def main():
     if raw_budget < 1:
         ap.error("Raw budget must permit at least one byte")
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
-    archive = (args.output or root / ("vtbr_source_" + timestamp + ".zip")).expanduser().resolve()
+    if args.output is None:
+        (root / "artifacts/diagnostics").mkdir(parents=True, exist_ok=True)
+    archive = (args.output or root / "artifacts/diagnostics" / ("vtbr_source_" + timestamp + ".zip")).expanduser().resolve()
     if archive.exists():
         ap.error("Refusing to overwrite an existing archive: " + str(archive))
     if not archive.parent.is_dir():
